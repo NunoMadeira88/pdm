@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">PartilhaReceita</string>
+    <string name="action_login">Login</string>
+    <string name="hint_username">Username</string>
+    <string name="action_register">Register</string>
+    <string name="hint_password">Password</string>
+    <string name="error_required">This field is required</string>
+    <string name="login_attempt">Logging in as %1$s</string>
+    <string name="error_invalid_username">Username must have more than 10 characters and differ from the password</string>
+    <string name="error_invalid_password">Password must have more than 10 characters, an uppercase letter and a digit</string>
+    <string name="login_ok">Valid data</string>
+    <string name="error_same_as_username">Password cannot be the same as the username</string>
+
+    <!-- Register -->
+    <string name="title_register">Create account</string>
+    <string name="put_email">Email</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="error_register_email">Email must have more than 20 characters and contain @</string>
+    <string name="error_register_username">Username must have more than 10 characters and no spaces</string>
+    <string name="error_register_password">Password must have more than 20 characters, an uppercase letter and a digit</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="register_ok">Account created</string>
+
+</resources>
