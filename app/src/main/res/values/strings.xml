@@ -4,8 +4,6 @@
     <string name="hint_username">Username</string>
     <string name="action_register">Register</string>
     <string name="hint_password">Password</string>
-    <string name="error_required">This field is required</string>
-    <string name="login_attempt">Logging in as %1$s</string>
     <string name="error_invalid_username">Username must have more than 10 characters and differ from the password</string>
     <string name="error_invalid_password">Password must have more than 10 characters, an uppercase letter and a digit</string>
     <string name="login_ok">Valid data</string>

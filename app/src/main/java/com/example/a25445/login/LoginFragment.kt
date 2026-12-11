@@ -6,15 +6,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.example.a25445.GetLogin
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.a25445.R
 import com.example.a25445.databinding.AppStartBinding
 import androidx.navigation.fragment.findNavController
+import com.example.a25445.LoginViewModel
+import kotlinx.coroutines.launch
+import com.example.a25445.LoginResult
 
 class LoginFragment : Fragment() {
-
     private var _binding: AppStartBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: LoginViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -31,24 +37,32 @@ class LoginFragment : Fragment() {
         binding.buttonLogin.setOnClickListener {
             val username = binding.editUsername.text.toString()
             val password = binding.editPassword.text.toString()
-
-            val validator = GetLogin(username, password)
-
-            if (!validator.logs()) {
-                binding.editUsername.error = getString(R.string.error_invalid_username)
-            } else if (validator.isSameAsPassword()) {
-                binding.editPassword.error = getString(R.string.error_same_as_username)
-            } else if (!validator.checkpw()) {
-                binding.editPassword.error = getString(R.string.error_invalid_password)
-            } else {
-                Toast.makeText(requireContext(), getString(R.string.login_ok), Toast.LENGTH_SHORT).show()
-            }
+            viewModel.login(username,password)
         }
         binding.buttonRegister.setOnClickListener {
             val action = LoginFragmentDirections.actionLoginFragmentToRegisterFragment()
             findNavController().navigate(action)
         }
 
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collect { result ->
+                    when (result) {
+                        LoginResult.IDLE -> { }
+                        LoginResult.INVALID_USERNAME ->
+                            binding.editUsername.error = getString(R.string.error_invalid_username)
+                        LoginResult.SAME_AS_USERNAME ->
+                            binding.editPassword.error = getString(R.string.error_same_as_username)
+                        LoginResult.INVALID_PASSWORD ->
+                            binding.editPassword.error = getString(R.string.error_invalid_password)
+                        LoginResult.SUCCESS -> {
+                            Toast.makeText(requireContext(), getString(R.string.login_ok), Toast.LENGTH_SHORT).show()
+                            viewModel.resetState()
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onDestroyView() {
