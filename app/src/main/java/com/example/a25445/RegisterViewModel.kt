@@ -1,20 +1,28 @@
 package com.example.a25445
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.a25445.data.AppDatabase
+import com.example.a25445.data.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 enum class RegisterResult {
     IDLE,               // nada aconteceu ainda
     INVALID_EMAIL,      // isEmailValid() falhou
     INVALID_USERNAME,   // isUsernameValid() falhou
     INVALID_PASSWORD,   // isPasswordValid() falhou
-    PASSWORD_MISMATCH,  // isPasswordConfirmed() falhou
-    SUCCESS             // passou tudo
+    PASSWORD_MISMATCH,
+    USERNAME_TAKEN,// isPasswordConfirmed() falhou
+    SUCCESS,             // passou tudo
 }
 
-class RegisterViewModel : ViewModel(){
+class RegisterViewModel(application: Application) : AndroidViewModel(application){
+    private val repository = UserRepository(AppDatabase(application).userDAO())
     private val _state = MutableStateFlow(RegisterResult.IDLE)
     val state: StateFlow<RegisterResult> = _state.asStateFlow()
 
@@ -30,11 +38,20 @@ class RegisterViewModel : ViewModel(){
         } else if (!validator.isPasswordConfirmed()) {
             _state.value = RegisterResult.PASSWORD_MISMATCH
         }else {
-            _state.value = RegisterResult.SUCCESS
+            viewModelScope.launch {
+                val created = repository.addUser(email, username, password)
+                if (created) {
+                    _state.value = RegisterResult.SUCCESS
+                } else {
+                    _state.value = RegisterResult.USERNAME_TAKEN
+                }
         }
     }
+    }
+
 
     fun resetState() {
         _state.value = RegisterResult.IDLE
     }
 }
+

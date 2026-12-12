@@ -62,6 +62,8 @@ class RegisterFragment : Fragment() {
                             viewModel.resetState()
                             findNavController().popBackStack()
                         }
+                        RegisterResult.USERNAME_TAKEN ->
+                            binding.editUsername.error = getString(R.string.error_username_taken)
                     }
                 }
             }
