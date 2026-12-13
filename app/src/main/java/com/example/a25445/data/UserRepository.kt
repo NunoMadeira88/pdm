@@ -10,11 +10,11 @@ class UserRepository(private val userDAO: UserDAO) {
 
 
         val existing = userDAO.findByUsername(username)
-
         if(existing != null){
 
             return false
         }
+
 
 val salt = PasswordHasher.generateSalt()
 val passwordHash = PasswordHasher.hash(password,salt)
@@ -22,4 +22,39 @@ val user = User(email = email,username=username,salt = salt,passwordHash = passw
         userDAO.insert(user)
         return true
     }
+
+    suspend fun emailExists(email: String): Boolean {
+        val checkmail = userDAO.findByEmail(email)
+        return checkmail != null
+    }
+
+
+
+    suspend fun loginCheck(username: String,password: String): Boolean{
+        val checkusername = userDAO.findByUsername(username)
+        if(checkusername == null){
+
+            return false
+        }
+
+
+        val passwordHash= PasswordHasher.hash(password,checkusername.salt)
+
+        return passwordHash == checkusername.passwordHash
+
+
+
+
+
+
+
+
+
+
+
+    }
+
+
+
+
 }

@@ -18,7 +18,8 @@ enum class RegisterResult {
     INVALID_PASSWORD,   // isPasswordValid() falhou
     PASSWORD_MISMATCH,
     USERNAME_TAKEN,// isPasswordConfirmed() falhou
-    SUCCESS,             // passou tudo
+    SUCCESS,
+EMAIL_TAKEN,// passou tudo
 }
 
 class RegisterViewModel(application: Application) : AndroidViewModel(application){
@@ -39,6 +40,11 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
             _state.value = RegisterResult.PASSWORD_MISMATCH
         }else {
             viewModelScope.launch {
+
+                if ( repository.emailExists(email)){
+
+                    _state.value = RegisterResult.EMAIL_TAKEN
+                }else{
                 val created = repository.addUser(email, username, password)
                 if (created) {
                     _state.value = RegisterResult.SUCCESS
@@ -49,9 +55,10 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
     }
     }
 
-
+    }
     fun resetState() {
         _state.value = RegisterResult.IDLE
     }
 }
+
 

@@ -6,7 +6,8 @@
     <string name="hint_password">Password</string>
     <string name="error_invalid_username">Username must have more than 10 characters and differ from the password</string>
     <string name="error_invalid_password">Password must have more than 10 characters, an uppercase letter and a digit</string>
-    <string name="login_ok">Valid data</string>
+    <string name="login_ok">Login successful</string>
+    <string name="error_wrong_credentials">Wrong username or password</string>
     <string name="error_same_as_username">Password cannot be the same as the username</string>
 
     <!-- Register -->
@@ -19,5 +20,5 @@
     <string name="error_password_mismatch">Passwords do not match</string>
     <string name="register_ok">Account created</string>
     <string name="error_username_taken">This username is already taken</string>
-
+    <string name="error_email_taken">This email is already registered</string>
 </resources>

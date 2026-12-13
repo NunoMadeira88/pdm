@@ -55,11 +55,13 @@ class LoginFragment : Fragment() {
                             binding.editPassword.error = getString(R.string.error_same_as_username)
                         LoginResult.INVALID_PASSWORD ->
                             binding.editPassword.error = getString(R.string.error_invalid_password)
+                        LoginResult.WRONG_CREDENTIALS ->
+                            binding.editPassword.error = getString(R.string.error_wrong_credentials)
                         LoginResult.SUCCESS -> {
                             Toast.makeText(requireContext(), getString(R.string.login_ok), Toast.LENGTH_SHORT).show()
-                            viewModel.resetState()
                         }
                     }
+                    viewModel.resetState()
                 }
             }
         }

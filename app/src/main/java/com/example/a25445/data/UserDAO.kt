@@ -30,6 +30,14 @@ interface UserDAO{
 
 
 
+    @Query ("select * from user where email =:email")
+
+    suspend fun findByEmail(email: String ) : User?
+
+
+
+
+
 
 
 }

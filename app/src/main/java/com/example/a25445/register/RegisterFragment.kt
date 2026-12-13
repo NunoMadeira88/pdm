@@ -57,14 +57,16 @@ class RegisterFragment : Fragment() {
                             binding.editPassword.error = getString(R.string.error_register_password)
                         RegisterResult.PASSWORD_MISMATCH ->
                             binding.editConfirmPassword.error = getString(R.string.error_password_mismatch)
-                        RegisterResult.SUCCESS -> {
+                        RegisterResult.EMAIL_TAKEN ->
+                            binding.email.error = getString(R.string.error_email_taken)
+                            RegisterResult.SUCCESS -> {
                             Toast.makeText(requireContext(), getString(R.string.register_ok), Toast.LENGTH_SHORT).show()
-                            viewModel.resetState()
                             findNavController().popBackStack()
                         }
                         RegisterResult.USERNAME_TAKEN ->
                             binding.editUsername.error = getString(R.string.error_username_taken)
                     }
+                    viewModel.resetState()
                 }
             }
         }
