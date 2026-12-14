@@ -21,4 +21,6 @@
     <string name="register_ok">Account created</string>
     <string name="error_username_taken">This username is already taken</string>
     <string name="error_email_taken">This email is already registered</string>
+    <string name="title_home">Home</string>
+    <string name="action_create_recipe">Create recipe</string>
 </resources>

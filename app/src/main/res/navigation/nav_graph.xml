@@ -5,11 +5,20 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/loginFragment">
 
+
+
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.a25445.login.LoginFragment"
         android:label="@string/action_login"
         tools:layout="@layout/app_start">
+
+        <action
+            android:id="@+id/action_loginFragment_to_homefragment"
+            app:destination="@id/homefragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
 
         <action
             android:id="@+id/action_loginFragment_to_registerFragment"
@@ -21,5 +30,14 @@
         android:name="com.example.a25445.register.RegisterFragment"
         android:label="@string/title_register"
         tools:layout="@layout/account_register" />
+
+
+
+
+    <fragment
+        android:id="@+id/homefragment"
+        android:name="com.example.a25445.home.HomeFragment"
+        android:label="@string/title_register"
+        tools:layout="@layout/fragment_home" />
 
 </navigation>

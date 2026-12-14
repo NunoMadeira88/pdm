@@ -35,13 +35,16 @@ class LoginFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.buttonLogin.setOnClickListener {
-            val username = binding.editUsername.text.toString()
+            val username = binding.editUsername.text.toString().trim()
             val password = binding.editPassword.text.toString()
             viewModel.login(username,password)
+
+
+
         }
         binding.buttonRegister.setOnClickListener {
-            val action = LoginFragmentDirections.actionLoginFragmentToRegisterFragment()
-            findNavController().navigate(action)
+            findNavController().navigate(LoginFragmentDirections.actionLoginFragmentToRegisterFragment())
+
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -59,6 +62,7 @@ class LoginFragment : Fragment() {
                             binding.editPassword.error = getString(R.string.error_wrong_credentials)
                         LoginResult.SUCCESS -> {
                             Toast.makeText(requireContext(), getString(R.string.login_ok), Toast.LENGTH_SHORT).show()
+                            findNavController().navigate(LoginFragmentDirections.actionLoginFragmentToHomefragment())
                         }
                     }
                     viewModel.resetState()
